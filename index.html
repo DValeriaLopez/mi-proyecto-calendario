@@ -1,71 +1,85 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calendario</title>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario</title>
 
-  <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <h1 class="text-center text-light mb-4">CALENDARIO</h1>
-
-  <!-- Contenedor Calendario -->
-  <div class="contenedor">
-    <div class="calendario">
-      <div class="mes">
-        <i class="fa fa-angle-left prev"></i>
-        <div class="fecha">
-          <h1></h1>
-          <p></p>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <!-- contenedor calendario -->
+    <div class="contenedor">
+      <div class="calendario">
+        <div class="mes">
+          <i class="fa fa-angle-left prev"></i>
+          <div class="fecha">
+            <h1></h1>
+            <p></p>
+          </div>
+          <i class="fa fa-angle-right sig"></i>   
         </div>
-        <i class="fa fa-angle-right sig"></i>   
-      </div>
-      <div class="dias">
-        <div>Dom</div><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div>
-      </div>
-      <div class="numdia"></div>
-    </div>
-  </div>
-
-  <!-- Botón para abrir modal -->
-  <div class="text-center mt-4">
-    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#eventoModal">
-      Nuevo Evento
-    </button>
-  </div>
-
-  <!-- Modal para registrar eventos -->
-  <div class="modal fade" id="eventoModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Registrar Evento</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="dias">
+          <div>Dom</div>
+          <div>Lun</div>
+          <div>Mar</div>
+          <div>Mié</div>
+          <div>Jue</div>
+          <div>Vie</div>
+          <div>Sáb</div>
         </div>
-        <div class="modal-body">
-          <input type="text" id="titulo" class="form-control mb-2" placeholder="Título del evento">
-          <input type="date" id="fecha" class="form-control mb-2">
-          <textarea id="descripcion" class="form-control mb-2" placeholder="Descripción"></textarea>
-        </div>
-        <div class="modal-footer">
-          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button class="btn btn-primary" id="guardarEvento">Guardar</button>
-        </div>
+        <div class="numdia"></div>
       </div>
     </div>
-  </div>
 
-  <!-- Lista de eventos -->
-  <div class="mt-4 text-center">
-    <h4 class="text-light">Eventos guardados:</h4>
-    <ul id="listaEventos" class="list-group mx-auto" style="width: 45rem;"></ul>
+    <!-- botón para abrir modal -->
+    <div class="text-center mt-4">
+      <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#eventoModal">
+        Nuevo Evento
+      </button>
+    </div>
+
+    <!-- modal para registrar eventos -->
+    <div class="modal fade" id="eventoModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Registrar Evento</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="text" id="titulo" class="form-control mb-2" placeholder="Título del evento">
+            <input type="date" id="fecha" class="form-control mb-2">
+            <textarea id="descripcion" class="form-control mb-2" placeholder="Descripción"></textarea>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button class="btn btn-primary" id="guardarEvento">Guardar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- lista de eventos -->
+    <div class="mt-4 text-center">
+      <h4 class="text-light">Eventos guardados:</h4>
+      <ul id="listaEventos" class="list-group mx-auto" style="width: 45rem;"></ul>
+    </div>
+
+    <!-- Toast de notificación -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-primary border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
   </div>
 
   <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   <script src="script.js"></script>
-    
-</body>
+      
+  </body>
 </html>

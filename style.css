@@ -1,35 +1,35 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap');
+
 
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+
 html {
   font-family: 'Montserrat', sans-serif;
   font-size: 62.5%; /* 1REM = 10PX */
 }
+
+
 body {
-  background: linear-gradient(to right, #0077b6, #00b4d8);
+  background: linear-gradient(135deg, #0077b6, #00b4d8);
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: 100vh;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 1rem;
 }
 
-/* Contenedor principal */
+/* contenedor principal */
 .calendario {
-  width: 45rem;
+  width: 100%;
   background-color: #f8fafc;
   border-radius: 1rem;
   box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.25);
   overflow: hidden;
-  transition: transform 0.3s ease;
-}
-.calendario:hover {
-  transform: scale(1.02);
 }
 
 /* Encabezado del mes */
@@ -39,11 +39,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 2rem;
+  padding: 1.5rem;
   border-radius: 1rem 1rem 0 0;
 }
 .mes i {
-  font-size: 2.5rem;
+  font-size: 2rem;
   cursor: pointer;
   transition: transform 0.3s ease;
 }
@@ -52,61 +52,59 @@ body {
   color: #38bdf8;
 }
 
-/* Fecha centrada */
+/* fecha centrada */
 .fecha {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 100%;
 }
 .fecha h1 {
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5rem;
+  letter-spacing: 0.3rem;
   text-align: center;
 }
 .fecha p {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   text-align: center;
   margin-top: 0.5rem;
   color: #94a3b8;
 }
 
-/* Días de la semana */
+/* días de la semana */
 .dias {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   background-color: #e2e8f0;
   text-align: center;
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   text-transform: uppercase;
   color: #334155;
   padding: 0.5rem 0;
 }
 
-/* Números de los días */
+/* números de los días */
 .numdia {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.8rem;
+  gap: 0.5rem;
   padding: 1rem;
   justify-items: center;
   align-items: center;
 }
 .numdia div {
-  font-size: 1.5rem;
-  height: 5rem;
-  width: 5rem;
+  font-size: 1.2rem;
+  height: 3.5rem;
+  width: 3.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius: 0.5rem;
   transition: all 0.3s ease;
 }
-
 .numdia div:hover:not(.hoy) {
   background-color: #bae6fd;
   color: #0c4a6e;
@@ -114,11 +112,12 @@ body {
   transform: scale(1.1);
 }
 
-/* Estilo dias previos y siguientes */
+/*  diaas previos y siguientes */
 .dias-prev, .dias-sig {
   opacity: 50%;
   color: #94a3b8;
 }
+
 .hoy {
   background-color: #0ea5e9;
   color: white;
@@ -126,7 +125,7 @@ body {
   box-shadow: 0 0 0.5rem rgba(14, 165, 233, 0.6);
 }
 
-/* Estilo a los botones de bootstrap*/
+/* botones de bootstrap */
 .btn-success {
   background-color: #0ea5e9;
   border: none;
@@ -147,4 +146,38 @@ body {
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
   margin-top: 1rem;
   padding: 1rem;
+  width: 100%;
+}
+
+/* pantallas medianas */
+@media (min-width: 768px) {
+  .calendario {
+    width: 45rem;
+  }
+
+  .mes i {
+    font-size: 2.5rem;
+  }
+
+  .fecha h1 {
+    font-size: 3.5rem;
+    letter-spacing: 0.5rem;
+  }
+
+  .numdia div {
+    height: 5rem;
+    width: 5rem;
+    font-size: 1.5rem;
+  }
+}
+
+/* escritorio */
+@media (min-width: 1024px) {
+  body {
+    justify-content: center;
+  }
+
+  .calendario:hover {
+    transform: scale(1.02);
+  }
 }
